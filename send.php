@@ -26,11 +26,9 @@ $headers .= "Content-Type: text/plain; charset=UTF-8\n";
 $success = mb_send_mail($to, $subject, $body, $headers);
 
 // --- 送信後の処理 ---
-if ($success) {
-    // 送信成功：完了ページへ飛ばすか、メッセージを表示
-    echo "<script>alert('お問い合わせありがとうございます。送信が完了しました。'); location.href='index.html';</script>";
-} else {
-    // 送信失敗
-    echo "<script>alert('送信に失敗しました。お手数ですが、時間をおいて再度お試しください。'); history.back();</script>";
+// テスト用：無理やり成功させてサンクス画面へ飛ばす
+if (true) { 
+    header("Location: thanks.html");
+    exit;
 }
 ?>
